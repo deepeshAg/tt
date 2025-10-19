@@ -1,0 +1,11 @@
+# langgraph-voice-agent/Dockerfile.api
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY pyproject.toml ./
+RUN pip install uv && uv pip install --system -e .
+
+COPY src/ ./src/
+
+CMD ["python", "-m", "src.api.workflow_api"]
